@@ -1,0 +1,58 @@
+name: Extract Project
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extract-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cari zip
+        id: find
+        run: |
+          Z=$(ls -1 *.zip 2>/dev/null | head -1 || true)
+          if [ -z "$Z" ]; then
+            echo "Tidak ada file .zip di root repo, selesai."
+            echo "found=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "Ditemukan: $Z"
+            echo "found=yes" >> "$GITHUB_OUTPUT"
+            echo "zip=$Z" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ekstrak
+        if: steps.find.outputs.found == 'yes'
+        run: |
+          rm -rf /tmp/ex && mkdir /tmp/ex
+          unzip -q "${{ steps.find.outputs.zip }}" -d /tmp/ex
+          rm -rf /tmp/ex/__MACOSX
+          # kalau isi zip dibungkus satu folder, pakai isi folder itu
+          if [ "$(ls -A /tmp/ex | wc -l)" -eq 1 ] && [ -d "/tmp/ex/$(ls -A /tmp/ex)" ]; then
+            SRC="/tmp/ex/$(ls -A /tmp/ex)"
+          else
+            SRC="/tmp/ex"
+          fi
+          rm -rf "$SRC/.git" "$SRC/.github"
+          cp -a "$SRC"/. ./
+          rm -f "${{ steps.find.outputs.zip }}"
+          chmod +x gradlew 2>/dev/null || true
+
+      - name: Commit dan push
+        if: steps.find.outputs.found == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ekstrak project dari zip" || echo "Tidak ada perubahan"
+          git push
