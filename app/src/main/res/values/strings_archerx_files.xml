@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archerx_files_title">Project files</string>
+    <string name="archerx_files_empty">This folder is empty</string>
+    <string name="archerx_files_new_file">New file</string>
+    <string name="archerx_files_new_folder">New folder</string>
+    <string name="archerx_files_paste">Paste</string>
+    <string name="archerx_files_search">Search in project</string>
+    <string name="archerx_search_title">Search in project</string>
+    <string name="archerx_search_hint">Find in files</string>
+    <string name="archerx_search_case">Match case</string>
+    <string name="archerx_search_word">Whole word</string>
+    <string name="archerx_search_regex">Regex</string>
+    <string name="archerx_search_generated">Include generated source</string>
+</resources>

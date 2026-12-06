@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="TextAppearance.ArcherX.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge" />
+
+    <style name="TextAppearance.ArcherX.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium" />
+
+    <style name="TextAppearance.ArcherX.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall" />
+
+    <style name="TextAppearance.ArcherX.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge" />
+
+    <style name="TextAppearance.ArcherX.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium" />
+
+    <style name="TextAppearance.ArcherX.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall" />
+
+    <style name="TextAppearance.ArcherX.TitleLarge" parent="TextAppearance.Material3.TitleLarge" />
+
+    <style name="TextAppearance.ArcherX.TitleMedium" parent="TextAppearance.Material3.TitleMedium" />
+
+    <style name="TextAppearance.ArcherX.TitleSmall" parent="TextAppearance.Material3.TitleSmall" />
+
+    <style name="TextAppearance.ArcherX.BodyLarge" parent="TextAppearance.Material3.BodyLarge" />
+
+    <style name="TextAppearance.ArcherX.BodyMedium" parent="TextAppearance.Material3.BodyMedium" />
+
+    <style name="TextAppearance.ArcherX.BodySmall" parent="TextAppearance.Material3.BodySmall" />
+
+    <style name="TextAppearance.ArcherX.LabelLarge" parent="TextAppearance.Material3.LabelLarge" />
+
+    <style name="TextAppearance.ArcherX.LabelMedium" parent="TextAppearance.Material3.LabelMedium" />
+
+    <style name="TextAppearance.ArcherX.LabelSmall" parent="TextAppearance.Material3.LabelSmall" />
+</resources>

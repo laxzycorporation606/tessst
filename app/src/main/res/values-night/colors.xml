@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Attribute color -->
+    <color name="primary">#FFABEDD5</color>
+    <color name="secondary">#FFC2D6CF</color>
+    <color name="tertiary">#FFABC3ED</color>
+    <color name="background">#FF0E1010</color>
+    <color name="surface">#FF0E1010</color>
+    <color name="error">#FFF5A3A3</color>
+    <color name="onError">#FF5C0A0A</color>
+    <color name="outline">#FF8FA39C</color>
+
+    <!-- Legacy color -->
+    <color name="color_accent">#ff008dcd</color>
+
+    <!-- Main layouts -->
+    <color name="backgroundOpenColor">#252729</color>
+
+    <!-- Views -->
+    <color name="view_property_tab_deactive">#60525252</color>
+    <color name="view_property_tab_deactive_text">#ffffffff</color>
+    <color name="view_property_spinner_filter">#ffffffff</color>
+
+    <!-- Splash icon color -->
+    <color name="splash_bg_color">@color/md_theme_dark_background</color>
+    <color name="splash_content_color">@color/md_theme_dark_on_background</color>
+</resources>

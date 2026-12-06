@@ -1,0 +1,6 @@
+VERSION: 1.0.1 Beta
+CODE_VERSION: 101
+COMMIT_MESSAGE: ArcherX Ide 1.0.1 Beta
+- Establish ArcherX product identity and visual assets
+- Move automated build notifications to Discord webhooks
+- Refresh workspace navigation and project presentation

@@ -1,0 +1,10 @@
+/.idea/
+/.kotlin/
+/.gradle/
+/build/
+/hs_err_pid*.log
+/java_pid*.hprof
+/.artifacts
+# Python webhook notifier caches
+__pycache__/
+*.pyc

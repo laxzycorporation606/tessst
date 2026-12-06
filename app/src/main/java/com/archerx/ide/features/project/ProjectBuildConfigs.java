@@ -1,0 +1,65 @@
+package com.archerx.ide.features.project;
+
+import android.util.Log;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import java.util.Map;
+import java.util.Objects;
+
+import com.archerx.ide.features.configs.Configs;
+import com.archerx.ide.features.file.FileUtils;
+import com.archerx.ide.features.json.JsonUtils;
+import com.archerx.ide.features.library.DRFeatureManager;
+
+public class ProjectBuildConfigs {
+
+    public static String TAG = Configs.universalTAG + "ProjectBuildConfigs";
+
+    public static void setDataForFirstTimeProjectCreation(String projectID) {
+        Log.i(TAG, "setDataForFirstTimeProjectCreation: " + projectID);
+        String content = "{\"dexer\":\"D8\",\"classpath\":\"\",\"enable_logcat\":\"true\",\"no_http_legacy\":\"false\",\"android_jar\":\"\",\"no_warn\":\"true\",\"java_ver\":\"17\"}";
+        if (DRFeatureManager.getForMinSDK() < 33)
+            content = "{\"dexer\":\"D8\",\"classpath\":\"\",\"enable_logcat\":\"true\",\"no_http_legacy\":\"false\",\"android_jar\":\"\",\"no_warn\":\"true\",\"java_ver\":\"16\"}";
+
+        writeDataFile(projectID, content);
+    }
+
+    public static boolean isUseJava7(String projectID) {
+        Log.i(TAG, "isUseJava7: " + projectID);
+        Map<String, Object> map = getBuildConfigData(projectID);
+        if (map == null) return true;
+        return Objects.equals(map.get("java_ver"), "1.7");
+    }
+
+    public static void setDataString(String projectID, String key, String value) {
+        Log.i(TAG, "setDataString: " + projectID + " " + key + " " + value);
+        JsonObject json = JsonParser.parseString(readDataFile(projectID)).getAsJsonObject();
+        json.addProperty(key, value);
+        writeDataFile(projectID, new Gson().toJson(json));
+    }
+
+    public static Map<String, Object> getBuildConfigData(String projectID) {
+        Log.i(TAG, "getBuildConfigData: " + projectID);
+        return JsonUtils.covertoMap(readDataFile(projectID));
+    }
+
+    public static String readDataFile(String projectID) {
+        if (!DRProjectTracker.getBuildConfigData().isEmpty() && DRProjectTracker.getCurrentprojectID().equals(projectID)) {
+            Log.i(TAG, "readDataFile: Data retrieved from DRProjectTracker.");
+            return DRProjectTracker.getBuildConfigData();
+        }
+
+        String contentProjectFile = FileUtils.readTextFile(FileUtils.getInternalStorageDir() + Configs.projectDataFolderDir + projectID + "/build_config");
+        if (contentProjectFile.isEmpty()) contentProjectFile = "{}";
+        Log.i(TAG, "readDataFile: " + contentProjectFile);
+        return contentProjectFile;
+    }
+
+    public static void writeDataFile(String projectID, String content) {
+        Log.i(TAG, "writeDataFile: " + projectID + " " + content);
+        FileUtils.writeTextFile(FileUtils.getInternalStorageDir() + Configs.projectDataFolderDir + projectID + "/build_config", content);
+    }
+}

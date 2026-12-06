@@ -1,0 +1,8 @@
+<resources>
+    <style name="Platform.V27.Theme.ArcherX" parent="Platform.V23.Theme.ArcherX">
+        <item name="android:navigationBarColor">?android:attr/colorBackground</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Platform.Theme.ArcherX" parent="Platform.V27.Theme.ArcherX" />
+</resources>

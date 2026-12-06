@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Attribute color -->
+    <color name="primary">#FF8D75E8</color>
+    <color name="secondary">#FF634BB5</color>
+    <color name="tertiary">#FFB8A9FF</color>
+    <color name="background">#FFF8F7FB</color>
+    <color name="surface">#FFF8F7FB</color>
+    <color name="error">#FFB81414</color>
+    <color name="onError">#FFFFFFFF</color>
+    <color name="outline">#FFD4CEDF</color>
+
+    <!-- Legacy color -->
+    <color name="color_accent">#ff8d75e8</color>
+    <color name="color_btn_ltorange_normal">#ffffb055</color>
+    <color name="color_btn_ltpink_normal">#ffff5955</color>
+    <color name="color_chk_white_highlight">#ffffccbc</color>
+    <color name="color_chk_white_normal">#fff5f5f5</color>
+    <color name="color_control_highlight">#268d75e8</color>
+    <color name="color_control_normal">#ffb8a9ff</color>
+    <color name="color_primary">#ff8d75e8</color>
+    <color name="color_primary_dark">#ff634bb5</color>
+    <color name="color_secondary">#ffb8a9ff</color>
+    <color name="grey">#ff828282</color>
+    <color name="light_grey">#ffc6c6c6</color>
+    <color name="lighter_grey">#ffeeeeee</color>
+    <color name="list_selected_background">#268d75e8</color>
+    <color name="sc_item_bg">#fffff9ac</color>
+    <color name="scolor_black_01">#ff1d2129</color>
+    <color name="scolor_black_02">#ff757575</color>
+    <color name="scolor_blue_01">#ff09a7ec</color>
+    <color name="scolor_dark_yellow_01">#ffff8700</color>
+    <color name="scolor_green_02">#ff74f37c</color>
+    <color name="scolor_green_normal">#ff26a59a</color>
+    <color name="scolor_red_01">#ffde0000</color>
+    <color name="scolor_red_02">#ffff7c79</color>
+    <color name="scolor_sl_01">#ff1d2129</color>
+    <color name="scolor_sl_02">#ffffb055</color>
+    <color name="scolor_sl_03">#ffde0000</color>
+    <color name="scolor_sl_04">#ff8d75e8</color>
+    <color name="scolor_green_violet">#ff8d75e8</color>
+    <color name="tool_bar_text_color">#ffffffff</color>
+    <color name="transparent">#00ffffff</color>
+    <color name="black">#ff000000</color>
+    <color name="orange">#ffcc7832</color>
+
+    <!-- Main layouts -->
+    <color name="backgroundOpenColor">#FFF4F2F8</color>
+
+    <!-- Views -->
+    <color name="view_property_tab_deactive">#30008dcd</color>
+    <color name="view_property_tab_deactive_text">#ff000000</color>
+    <color name="view_property_spinner_filter">#ff000000</color>
+
+    <!-- Splash icon color -->
+    <color name="splash_bg_color">@color/md_theme_light_background</color>
+    <color name="splash_content_color">@color/md_theme_light_on_background</color>
+</resources>

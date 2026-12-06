@@ -1,0 +1,48 @@
+image: thyrlian/android-sdk:latest
+
+stages:
+  - build
+  - notify
+
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .gradle/wrapper/
+    - .gradle/caches/
+    - app/.gradle/
+
+before_script:
+  - chmod +x gradlew
+
+build_android26:
+  stage: build
+  script:
+    - ./gradlew assembleAndroid26Release --build-cache --stacktrace
+  artifacts:
+    name: "ArcherX-Android26-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - app/build/outputs/apk/android26/release/*.apk
+    expire_in: 7 days
+
+build_android33:
+  stage: build
+  script:
+    - ./gradlew assembleAndroid33Release --build-cache --stacktrace
+  artifacts:
+    name: "ArcherX-Android33-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - app/build/outputs/apk/android33/release/*.apk
+    expire_in: 7 days
+
+notify_discord:
+  image: python:3.12-alpine
+  stage: notify
+  needs:
+    - job: build_android26
+      artifacts: false
+    - job: build_android33
+      artifacts: false
+  script:
+    - python3 send_discord_gitlab.py
+  rules:
+    - if: '$DISCORD_WEBHOOK_URL'

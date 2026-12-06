@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/drawer_home" android:title="Workspace" android:icon="@drawable/ic_mtrl_home" />
+        <item android:id="@+id/drawer_agent" android:title="ArcherX Agent" android:icon="@drawable/ic_mtrl_android" />
+    </group>
+    <item android:title="PREFERENCES">
+        <menu>
+            <item android:id="@+id/drawer_settings" android:title="Settings" android:icon="@drawable/ic_mtrl_settings" />
+            <item android:id="@+id/drawer_about" android:title="About ArcherX" android:icon="@drawable/ic_mtrl_info" />
+        </menu>
+    </item>
+</menu>
